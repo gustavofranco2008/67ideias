@@ -1,0 +1,80 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* Paleta oficial 67Ideias. A interface é escura por definição. */
+:root {
+  color-scheme: dark;
+  --radius: 0.625rem;
+  --background: #080b16;
+  --surface: #121a2b;
+  --foreground: #f5f7fa;
+  --muted-foreground: #929bad;
+  --purple: #8257f5;
+  --cyan: #20d6d2;
+
+  --card: var(--surface);
+  --card-foreground: var(--foreground);
+  --popover: #172136;
+  --popover-foreground: var(--foreground);
+  --primary: var(--purple);
+  --primary-foreground: #ffffff;
+  --secondary: #1b2540;
+  --secondary-foreground: var(--foreground);
+  --muted: #1b2540;
+  --accent: #1b2540;
+  --accent-foreground: var(--foreground);
+  --destructive: #ff7a85;
+  --border: #212c44;
+  --input: #33415f;
+  --ring: #a88bff;
+}
+
+@theme inline {
+  --font-sans: var(--font-geist-sans);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-purple: var(--purple);
+  --color-cyan: var(--cyan);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
