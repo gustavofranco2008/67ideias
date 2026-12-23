@@ -7,6 +7,7 @@ const MESSAGES: Record<string, string> = {
   over_request_rate_limit: "Muitas tentativas. Aguarde alguns minutos e tente de novo.",
   signup_disabled: "Novos cadastros estão desativados no momento.",
   email_address_invalid: "Este e-mail não é aceito. Use outro endereço.",
+  email_address_not_authorized: "O envio de e-mails ainda está em modo de teste e só atende a equipe do projeto.",
   reauthentication_needed: "Por segurança, peça um novo link de recuperação de senha.",
 }
 
