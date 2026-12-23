@@ -6,6 +6,8 @@ next-env.d.ts
 *.tsbuildinfo
 .env*
 !.env.example
+# Somente valores públicos (ver comentário no arquivo).
+!.env.production
 supabase/.temp/
 supabase/.branches/
 .vercel

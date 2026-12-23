@@ -46,6 +46,8 @@ Gestores = owner, admin e manager. "Negado" significa ausência deliberada de po
 - **Indicadores em SQL** (`dashboard_metrics`, `dashboard_monthly_sales`): somas exatas em `NUMERIC`, sob a RLS de quem consulta.
 - **Uma organização por usuário na interface.** O banco aceita várias; o seletor virá com os convites.
 - **Fuso e moeda** da interface são fixos em `America/Sao_Paulo` e BRL; o banco já os guarda por organização.
+- **`.env.production` versionado:** contém só os três valores públicos de produção, para publicar sem configurar a hospedagem.
+  Segredos ficam no painel da hospedagem. Ao criar um ambiente de homologação, mova também estes valores para lá.
 - **Versões fixadas:** TypeScript 6.0 (o ESLint do Next.js ainda não aceita o 7) e ESLint 9 (`eslint-plugin-react` não aceita o 10).
 - **`supabase/config.jsonc`** substitui o `config.toml`: é o formato gerado pela CLI atual.
 
