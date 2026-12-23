@@ -34,7 +34,7 @@ A segurança está no banco; a interface apenas a reflete.
 | Assinatura, consumo, auditoria | owner, admin | servidor/gatilhos | negado | negado |
 
 Gestores = owner, admin e manager. "Negado" significa ausência deliberada de política e de privilégio.
-**Decisão de produto a confirmar:** todo seller vê os clientes e negócios da empresa inteira, mas só edita os seus.
+**Decisão de produto:** todo seller vê os clientes e negócios da empresa inteira, mas só edita os seus.
 
 ## Decisões
 
