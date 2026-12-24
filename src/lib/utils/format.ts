@@ -8,15 +8,23 @@ const compactCurrency = new Intl.NumberFormat(LOCALE, {
 const number = new Intl.NumberFormat(LOCALE)
 const percent = new Intl.NumberFormat(LOCALE, { style: "percent", maximumFractionDigits: 0 })
 const dateTime = new Intl.DateTimeFormat(LOCALE, { dateStyle: "short", timeStyle: "short", timeZone: TIME_ZONE })
+const decimal = new Intl.NumberFormat(LOCALE, { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+const isoDay = new Intl.DateTimeFormat("en-CA", { dateStyle: "short", timeZone: TIME_ZONE })
 const longMonth = new Intl.DateTimeFormat(LOCALE, { month: "long", year: "numeric", timeZone: TIME_ZONE })
 // Datas sem horário (coluna DATE) são interpretadas em UTC para não mudarem de dia.
+const dateOnly = new Intl.DateTimeFormat(LOCALE, { dateStyle: "short", timeZone: "UTC" })
 const shortMonth = new Intl.DateTimeFormat(LOCALE, { month: "short", timeZone: "UTC" })
 
 export const formatCurrency = (value: number) => currency.format(value)
+/** Valor sem símbolo, para preencher campos de formulário. */
+export const formatDecimal = (value: number) => decimal.format(value)
 export const formatCompactCurrency = (value: number) => compactCurrency.format(value)
 export const formatNumber = (value: number) => number.format(value)
 export const formatPercent = (ratio: number) => percent.format(ratio)
 export const formatDateTime = (iso: string) => dateTime.format(new Date(iso))
+export const formatDate = (isoDate: string) => dateOnly.format(new Date(`${isoDate}T00:00:00Z`))
+/** Dia atual no Brasil como AAAA-MM-DD, comparável com colunas DATE. */
+export const todayIso = (now = new Date()) => isoDay.format(now)
 export const formatMonth = (date: Date) => longMonth.format(date)
 export const formatShortMonth = (isoDate: string) => shortMonth.format(new Date(`${isoDate}T00:00:00Z`)).replace(".", "")
 

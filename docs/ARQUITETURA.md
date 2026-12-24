@@ -53,6 +53,10 @@ Gestores = owner, admin e manager. "Negado" significa ausência deliberada de po
 - **Clientes:** documento e telefone são gravados sem pontuação e formatados só na tela. O CNPJ aceita o formato alfanumérico.
   Excluir um cliente apaga suas notas e atividades; negócios e leads continuam, sem o vínculo.
 - **Busca:** todo texto digitado passa por `containsPattern` antes de entrar em um filtro `or()` do PostgREST.
+- **Dinheiro:** o formulário envia texto; `parseMoney` o converte para decimal com duas casas, e `sumMoney` soma em centavos.
+- **Negócios:** mover, ganhar e perder só valem para negócio ainda aberto, e reabrir só para encerrado. A condição vai na própria
+  atualização, então uma aba desatualizada não sobrescreve o que outra pessoa fez.
+- **Funil:** exibe até 1.000 negócios abertos (limite da API) e avisa quando há mais. Ao se aproximar disso, somar por etapa no banco.
 
 ## IA
 

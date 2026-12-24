@@ -29,3 +29,8 @@ export function can(role: OrgRole, permission: Permission) {
 export function canEditRecord(role: OrgRole, userId: string, ownerId: string | null) {
   return can(role, "records:manage-all") || ownerId === userId
 }
+
+/** Vendedor não transfere registros: o responsável enviado pelo navegador é ignorado. */
+export function resolveOwner(role: OrgRole, userId: string, ownerId: string) {
+  return can(role, "records:manage-all") ? ownerId || null : userId
+}

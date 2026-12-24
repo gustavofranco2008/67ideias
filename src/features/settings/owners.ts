@@ -1,7 +1,7 @@
 import "server-only"
 import { requireOrganization } from "@/features/auth/session"
-import { getMembers } from "@/features/settings/queries"
 import { can } from "@/lib/permissions"
+import { getMembers } from "./queries"
 
 /** Opções de responsável, ou undefined para quem só pode cadastrar em seu próprio nome. */
 export async function getOwnerOptions() {

@@ -5,27 +5,16 @@ import { revalidatePath } from "next/cache"
 import { redirect } from "next/navigation"
 import { z } from "zod"
 import { requireOrganization } from "@/features/auth/session"
-import { can, canEditRecord, type OrgRole } from "@/lib/permissions"
+import { can, canEditRecord, resolveOwner, type OrgRole } from "@/lib/permissions"
+import { databaseFailure, DENIED, OWNER_CONSTRAINT } from "@/lib/supabase/errors"
 import { createClient } from "@/lib/supabase/server"
 import { invalidInput } from "@/lib/validations/action"
 import type { ActionResult } from "@/types/action"
 import { customerSchema, noteSchema, type CustomerInput } from "./schemas"
 
 const idSchema = z.uuid()
-const DENIED: ActionResult = { ok: false, message: "Você não tem permissão para esta ação ou o registro não existe mais." }
-
-function failure(error: PostgrestError): ActionResult {
-  if (error.code === "23505") {
-    return { ok: false, message: "Revise os campos destacados.", fieldErrors: { document: ["Já existe um cliente com este documento."] } }
-  }
-  if (error.code === "23503") {
-    return { ok: false, message: "Revise os campos destacados.", fieldErrors: { ownerId: ["Esta pessoa não faz mais parte da equipe."] } }
-  }
-  // PGRST116: nenhuma linha visível ou alterável; 42501: barrado pela RLS.
-  if (error.code === "PGRST116" || error.code === "42501") return DENIED
-  console.error("customers", error.code, error.message)
-  return { ok: false, message: "Não foi possível salvar agora. Tente novamente em instantes." }
-}
+const failure = (error: PostgrestError) =>
+  databaseFailure(error, { document: ["document", "Já existe um cliente com este documento."], ...OWNER_CONSTRAINT })
 
 function toRow(input: CustomerInput, role: OrgRole, userId: string) {
   return {
@@ -35,8 +24,7 @@ function toRow(input: CustomerInput, role: OrgRole, userId: string) {
     email: input.email || null,
     phone: input.phone || null,
     status: input.status,
-    // Vendedor não transfere clientes: o que vier do navegador é ignorado.
-    owner_id: can(role, "records:manage-all") ? input.ownerId || null : userId,
+    owner_id: resolveOwner(role, userId, input.ownerId),
   }
 }
 

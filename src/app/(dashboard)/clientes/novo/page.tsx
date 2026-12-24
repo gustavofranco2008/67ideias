@@ -2,7 +2,7 @@ import type { Metadata } from "next"
 import { PageHeader } from "@/components/page-header"
 import { requireOrganization } from "@/features/auth/session"
 import { CustomerForm } from "@/features/customers/components/customer-form"
-import { getOwnerOptions } from "@/features/customers/owners"
+import { getOwnerOptions } from "@/features/settings/owners"
 
 export const metadata: Metadata = { title: "Novo cliente" }
 
