@@ -50,6 +50,9 @@ Gestores = owner, admin e manager. "Negado" significa ausência deliberada de po
   Segredos ficam no painel da hospedagem. Ao criar um ambiente de homologação, mova também estes valores para lá.
 - **Versões fixadas:** TypeScript 6.0 (o ESLint do Next.js ainda não aceita o 7) e ESLint 9 (`eslint-plugin-react` não aceita o 10).
 - **`supabase/config.jsonc`** substitui o `config.toml`: é o formato gerado pela CLI atual.
+- **Clientes:** documento e telefone são gravados sem pontuação e formatados só na tela. O CNPJ aceita o formato alfanumérico.
+  Excluir um cliente apaga suas notas e atividades; negócios e leads continuam, sem o vínculo.
+- **Busca:** todo texto digitado passa por `containsPattern` antes de entrar em um filtro `or()` do PostgREST.
 
 ## IA
 

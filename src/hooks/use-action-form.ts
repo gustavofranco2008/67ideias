@@ -12,10 +12,11 @@ type Options<T extends FieldValues> = {
   action: (values: T) => Promise<ActionResult>
   defaultValues: DefaultValues<T>
   onSuccess?: (message?: string) => void
+  resetOnSuccess?: boolean
 }
 
 /** Liga React Hook Form + Zod a uma Server Action, refletindo os erros do servidor nos campos. */
-export function useActionForm<T extends FieldValues>({ schema, action, defaultValues, onSuccess }: Options<T>) {
+export function useActionForm<T extends FieldValues>({ schema, action, defaultValues, onSuccess, resetOnSuccess }: Options<T>) {
   const [pending, startTransition] = useTransition()
   const form = useForm<T, unknown, T>({ resolver: zodResolver(schema), defaultValues })
 
@@ -24,7 +25,10 @@ export function useActionForm<T extends FieldValues>({ schema, action, defaultVa
       try {
         const result = await action(values)
         if (!result) return // A action redirecionou.
-        if (result.ok) return onSuccess?.(result.message)
+        if (result.ok) {
+          if (resetOnSuccess) form.reset()
+          return onSuccess?.(result.message)
+        }
         form.setError("root", { message: result.message })
         for (const [field, messages] of Object.entries(result.fieldErrors ?? {})) {
           if (messages?.[0]) form.setError(field as Path<T>, { message: messages[0] })
