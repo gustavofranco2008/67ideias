@@ -1,5 +1,5 @@
 const LOCALE = "pt-BR"
-const TIME_ZONE = "America/Sao_Paulo"
+export const TIME_ZONE = "America/Sao_Paulo"
 
 const currency = new Intl.NumberFormat(LOCALE, { style: "currency", currency: "BRL" })
 const compactCurrency = new Intl.NumberFormat(LOCALE, {

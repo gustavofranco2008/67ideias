@@ -6,6 +6,7 @@ import { ConfirmAction } from "@/components/confirm-action"
 import { Detail } from "@/components/detail"
 import { PageHeader } from "@/components/page-header"
 import { Button } from "@/components/ui/button"
+import { RelatedActivities } from "@/features/activities/components/related-activities"
 import { requireOrganization } from "@/features/auth/session"
 import { deleteDeal } from "@/features/deals/actions"
 import { DealActions } from "@/features/deals/components/deal-actions"
@@ -63,6 +64,7 @@ export default async function DealPage({ params }: PageProps<"/oportunidades/[id
         {deal.closed_at && <Detail label="Encerrado em">{formatDateTime(deal.closed_at)}</Detail>}
         {deal.status === "lost" && <Detail label="Motivo da perda">{deal.lost_reason}</Detail>}
       </dl>
+      <div className="mt-6"><RelatedActivities origin="negocio" id={deal.id} /></div>
     </>
   )
 }

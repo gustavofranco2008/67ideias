@@ -1,9 +1,7 @@
-import { CalendarCheck, ListTodo, Mail, Phone, Users, type LucideIcon } from "lucide-react"
+import { activityTypeInfo } from "@/features/activities/types"
 import { formatDateTime } from "@/lib/utils/format"
 
 type Activity = { id: string; type: string; title: string; created_at: string; completed_at: string | null }
-
-const ICONS: Record<string, LucideIcon> = { task: ListTodo, call: Phone, meeting: Users, email: Mail }
 
 export function RecentActivities({ activities }: { activities: Activity[] }) {
   if (activities.length === 0) {
@@ -16,7 +14,7 @@ export function RecentActivities({ activities }: { activities: Activity[] }) {
   return (
     <ul className="divide-y">
       {activities.map(({ id, type, title, created_at, completed_at }) => {
-        const Icon = ICONS[type] ?? CalendarCheck
+        const Icon = activityTypeInfo(type).icon
         return (
           <li key={id} className="flex items-center gap-4 py-3">
             <Icon aria-hidden className="size-4 shrink-0 text-muted-foreground" />

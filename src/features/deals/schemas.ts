@@ -1,7 +1,6 @@
 import { z } from "zod"
+import { optionalId } from "@/lib/validations/fields"
 import { parseMoney } from "@/lib/validations/money"
-
-const optionalId = (message: string) => z.string().refine((value) => value === "" || z.uuid().safeParse(value).success, message)
 
 /** Como nos formulários, campos opcionais trafegam como texto vazio; o valor sai normalizado ("1234.56"). */
 export const dealSchema = z.object({

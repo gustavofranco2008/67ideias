@@ -6,6 +6,7 @@ import { ConfirmAction } from "@/components/confirm-action"
 import { Detail } from "@/components/detail"
 import { PageHeader } from "@/components/page-header"
 import { Button } from "@/components/ui/button"
+import { RelatedActivities } from "@/features/activities/components/related-activities"
 import { requireOrganization } from "@/features/auth/session"
 import { deleteCustomer } from "@/features/customers/actions"
 import { NoteForm, NoteItem } from "@/features/customers/components/customer-notes"
@@ -71,6 +72,7 @@ export default async function CustomerPage({ params }: PageProps<"/clientes/[id]
               <p className="mt-2 text-xs text-muted-foreground">Mostrando os {CUSTOMER_DEALS_LIMIT} negócios mais recentes de {formatNumber(customerDeals.total)}.</p>
             )}
           </section>
+          <RelatedActivities origin="cliente" id={customer.id} />
           <section className="rounded-xl border bg-card p-6">
             <h2 className="mb-4 font-medium">Notas</h2>
             <NoteForm customerId={customer.id} />

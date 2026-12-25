@@ -19,3 +19,7 @@ export const companyNameField = z
   .trim()
   .min(2, "Informe o nome da empresa.")
   .max(120, "Use até 120 caracteres.")
+
+/** Seleção opcional: texto vazio ou um UUID. */
+export const optionalId = (message: string) =>
+  z.string().refine((value) => value === "" || z.uuid().safeParse(value).success, message)

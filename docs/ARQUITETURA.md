@@ -57,6 +57,9 @@ Gestores = owner, admin e manager. "Negado" significa ausência deliberada de po
 - **Negócios:** mover, ganhar e perder só valem para negócio ainda aberto, e reabrir só para encerrado. A condição vai na própria
   atualização, então uma aba desatualizada não sobrescreve o que outra pessoa fez.
 - **Funil:** exibe até 1.000 negócios abertos (limite da API) e avisa quando há mais. Ao se aproximar disso, somar por etapa no banco.
+- **Datas com hora:** o formulário trabalha no horário do Brasil e `localToIso` converte para UTC antes de gravar. O fuso é fixo no
+  código (`TIME_ZONE`); atender outro fuso exige usar `organizations.timezone` também na interface.
+- **Atividades:** o cliente do negócio prevalece: é preenchido quando falta, e um cliente diferente é recusado.
 
 ## IA
 

@@ -35,3 +35,5 @@ export const getMembership = cache(async () => {
 export async function requireOrganization() {
   return (await getMembership()) ?? redirect("/criar-empresa")
 }
+
+export type SessionContext = Awaited<ReturnType<typeof requireOrganization>>

@@ -1,7 +1,7 @@
 # 67Ideias
 
 Plataforma SaaS B2B multiempresa de inteligência comercial. Esta é a fundação: autenticação, organizações,
-banco com isolamento por RLS, dashboard, navegação, Clientes, Oportunidades e Funil. Leads, Assistente IA e Atividades
+banco com isolamento por RLS, dashboard, navegação, Clientes, Oportunidades, Funil e Atividades. Leads e Assistente IA
 têm tabelas e permissões prontas, mas as telas ainda são estados vazios.
 
 **Tecnologias:** Next.js 16 (App Router), TypeScript estrito, Tailwind CSS 4, shadcn/ui, Supabase, React Hook Form, Zod, Recharts.

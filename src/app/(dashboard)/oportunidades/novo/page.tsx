@@ -1,9 +1,9 @@
 import type { Metadata } from "next"
 import { PageHeader } from "@/components/page-header"
 import { requireOrganization } from "@/features/auth/session"
-import { getCustomer } from "@/features/customers/queries"
+import { getCustomer, getCustomerOptions } from "@/features/customers/queries"
 import { DealForm } from "@/features/deals/components/deal-form"
-import { getCustomerOptions, getStages } from "@/features/deals/queries"
+import { getStages } from "@/features/deals/queries"
 import { getOwnerOptions } from "@/features/settings/owners"
 
 export const metadata: Metadata = { title: "Novo negócio" }

@@ -2,6 +2,7 @@ import "server-only"
 import { cache } from "react"
 import { z } from "zod"
 import { requireOrganization } from "@/features/auth/session"
+import { API_ROW_LIMIT } from "@/lib/supabase/limits"
 import { createClient } from "@/lib/supabase/server"
 import { PAGE_SIZE, type CustomerListParams } from "./schemas"
 import { customerSearchFilter } from "./search"
@@ -51,4 +52,23 @@ export async function getCustomerNotes(customerId: string) {
     .limit(NOTES_LIMIT)
   if (error) throw error
   return { notes: data, total: count ?? 0 }
+}
+
+/** Clientes ativos para formulários, sempre incluindo o que já está selecionado. */
+export async function getCustomerOptions(selected?: { id: string; name: string } | null) {
+  const { organization } = await requireOrganization()
+  const supabase = await createClient()
+  const { data, count, error } = await supabase
+    .from("customers")
+    .select("id, name", { count: "exact" })
+    .eq("organization_id", organization.id)
+    .eq("status", "active")
+    .order("name")
+    .limit(API_ROW_LIMIT)
+  if (error) throw error
+  const customers = selected && !data.some(({ id }) => id === selected.id) ? [selected, ...data] : data
+  return {
+    options: customers.map(({ id, name }) => ({ value: id, label: name })),
+    truncated: (count ?? 0) > data.length,
+  }
 }

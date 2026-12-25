@@ -3,14 +3,12 @@ import { cache } from "react"
 import { z } from "zod"
 import { requireOrganization } from "@/features/auth/session"
 import { containsPattern } from "@/lib/supabase/filters"
+import { API_ROW_LIMIT } from "@/lib/supabase/limits"
 import { createClient } from "@/lib/supabase/server"
 import { PAGE_SIZE, type DealListParams } from "./schemas"
 
 const STATUS_VALUES = { abertos: "open", ganhos: "won", perdidos: "lost" } as const
 const SUMMARY = "id, title, value, status, stage_id, owner_id, expected_close_date, customer:customers(id, name), stage:pipeline_stages(name)"
-
-/** Limite de linhas por resposta da API do Supabase. */
-export const BOARD_LIMIT = 1000
 
 /** Etapas do funil padrão, em ordem. */
 export const getStages = cache(async () => {
@@ -36,7 +34,7 @@ export async function getOpenDeals() {
     .eq("status", "open")
     .order("expected_close_date", { nullsFirst: false })
     .order("created_at", { ascending: false })
-    .limit(BOARD_LIMIT)
+    .limit(API_ROW_LIMIT)
   if (error) throw error
   return { deals: data, total: count ?? 0 }
 }
@@ -86,21 +84,21 @@ export const getDeal = cache(async (id: string) => {
   return data
 })
 
-/** Clientes ativos para o formulário, sempre incluindo o que já está selecionado. */
-export async function getCustomerOptions(selected?: { id: string; name: string } | null) {
+/** Negócios abertos para formulários, sempre incluindo o que já está selecionado. */
+export async function getDealOptions(selected?: { id: string; title: string } | null) {
   const { organization } = await requireOrganization()
   const supabase = await createClient()
   const { data, count, error } = await supabase
-    .from("customers")
-    .select("id, name", { count: "exact" })
+    .from("deals")
+    .select("id, title", { count: "exact" })
     .eq("organization_id", organization.id)
-    .eq("status", "active")
-    .order("name")
-    .limit(BOARD_LIMIT)
+    .eq("status", "open")
+    .order("title")
+    .limit(API_ROW_LIMIT)
   if (error) throw error
-  const customers = selected && !data.some(({ id }) => id === selected.id) ? [selected, ...data] : data
+  const deals = selected && !data.some(({ id }) => id === selected.id) ? [selected, ...data] : data
   return {
-    options: customers.map(({ id, name }) => ({ value: id, label: name })),
+    options: deals.map(({ id, title }) => ({ value: id, label: title })),
     truncated: (count ?? 0) > data.length,
   }
 }

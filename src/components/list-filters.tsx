@@ -14,16 +14,19 @@ type Props<S extends string> = {
   defaultStatus: S
   statuses: readonly (readonly [value: S, label: string])[]
   hrefFor: (status: S) => string
+  /** Outros filtros da URL que a busca deve manter. */
+  hidden?: Record<string, string>
 }
 
 export function ListFilters<S extends string>(
-  { action, search, searchLabel, placeholder, status, defaultStatus, statuses, hrefFor }: Props<S>,
+  { action, search, searchLabel, placeholder, status, defaultStatus, statuses, hrefFor, hidden = {} }: Props<S>,
 ) {
   return (
     <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
       <Form action={action} role="search" className="flex flex-1 gap-2 sm:max-w-md">
         <Input key={search} type="search" name="busca" defaultValue={search} maxLength={100} aria-label={searchLabel} placeholder={placeholder} />
         {status !== defaultStatus && <input type="hidden" name="status" value={status} />}
+        {Object.entries(hidden).map(([name, value]) => <input key={name} type="hidden" name={name} value={value} />)}
         <Button type="submit" variant="secondary" size="icon" aria-label="Buscar"><Search aria-hidden /></Button>
       </Form>
       <nav aria-label="Filtrar por situação" className="flex gap-1">

@@ -1,6 +1,6 @@
 import { z } from "zod"
 import { isValidCnpj, isValidCpf, normalizeDocument } from "@/lib/validations/document"
-import { emailField } from "@/lib/validations/fields"
+import { emailField, optionalId } from "@/lib/validations/fields"
 import { isValidPhone, normalizePhone } from "@/lib/validations/phone"
 
 const documentRuleInput = z.object({ type: z.enum(["company", "person"]), document: z.string() })
@@ -17,7 +17,7 @@ export const customerSchema = z
       .transform(normalizePhone)
       .refine((value) => value === "" || isValidPhone(value), "Informe o telefone com DDD."),
     status: z.enum(["active", "inactive"]),
-    ownerId: z.string().refine((value) => value === "" || z.uuid().safeParse(value).success, "Escolha um responsável da lista."),
+    ownerId: optionalId("Escolha um responsável da lista."),
   })
   .refine(({ type, document }) => document === "" || (type === "company" ? isValidCnpj(document) : isValidCpf(document)), {
     path: ["document"],
